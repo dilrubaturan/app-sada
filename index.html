@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sada · Reflect &amp; Remember</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f0ece4;
+      --surface:   #faf8f4;
+      --card:      #ffffff;
+      --border:    #e4dfd6;
+      --teal:      #3d8b8b;
+      --teal-dark: #2a6464;
+      --teal-soft: #6aafaf;
+      --teal-pale: #dff0ef;
+      --ink:       #0d2b2b;
+      --ink-2:     #1a3d3d;
+      --muted:     #7a9090;
+      --tag-bg:    #ddd8cc;
+      --tag-ink:   #4a4030;
+      --warm:      #e8e0d0;
+      --green-bg:  #e8eeeb;
+      --green-btn: #4a8a6a;
+      --green-btn-pale: #c8ddd3;
+      --radius:    16px;
+      --radius-sm: 10px;
+      --shadow:    0 2px 16px rgba(0,0,0,0.07);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.11);
+      --font-body: 'DM Sans', sans-serif;
+      --font-serif:'Lora', Georgia, serif;
+      --transition: 0.2s ease;
+    }
+
+    html { font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── App Shell ── */
+    .app-wrapper {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+    }
+    .logo-icon svg { width: 22px; height: 22px; }
+    .logo-text h1 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .logo-text p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── Tab Nav ── */
+    .tab-nav {
+      display: flex;
+      background: var(--warm);
+      border-radius: 50px;
+      padding: 4px;
+      gap: 2px;
+      margin-bottom: 36px;
+    }
+    .tab-btn {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 8px;
+      border: none; background: transparent;
+      border-radius: 46px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.10);
+    }
+    .tab-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ── Tab Panels ── */
+    .tab-panel { display: none; animation: fadeIn 0.25s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: translateY(0); } }
+
+    /* ── Section Header ── */
+    .section-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .section-header h2 {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .section-header p {
+      font-size: 0.88rem;
+      color: var(--teal-soft);
+      margin-top: 4px;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition);
+      border: none;
+    }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--warm); }
+    .btn-teal {
+      background: var(--teal);
+      color: #fff;
+    }
+    .btn-teal:hover { background: var(--teal-dark); }
+    .btn-ghost {
+      background: transparent; color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--warm); color: var(--ink); }
+    .btn svg { width: 15px; height: 15px; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 20px; }
+
+    /* ── Filter ── */
+    .filter-row {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filter-row label { font-size: 0.85rem; color: var(--muted); }
+    .select-wrap {
+      position: relative; display: inline-block;
+    }
+    .select-wrap select {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 7px 36px 7px 14px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      color: var(--ink);
+      cursor: pointer;
+      outline: none;
+    }
+    .select-wrap::after {
+      content: '';
+      position: absolute; right: 13px; top: 50%;
+      transform: translateY(-50%);
+      width: 0; height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid var(--muted);
+      pointer-events: none;
+    }
+
+    /* ── Quote Card ── */
+    .quote-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 52px 40px 36px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow);
+    }
+    .quote-mark {
+      position: absolute; top: 24px; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      color: var(--border);
+      line-height: 1;
+      user-select: none;
+    }
+    .quote-text {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--ink);
+      line-height: 1.7;
+      max-width: 520px;
+      margin: 0 auto 20px;
+    }
+    .quote-author {
+      font-family: var(--font-serif);
+      font-size: 0.92rem;
+      color: var(--teal);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .quote-author::before {
+      content: '\2767\00A0';
+      font-style: normal;
+      opacity: 0.5;
+    }
+    .tag-pill {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-ink);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 4px 12px;
+      margin: 2px;
+    }
+    .quote-actions {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-top: 24px;
+    }
+    .like-btn {
+      background: none; border: none; cursor: pointer;
+      color: var(--muted); font-size: 1.2rem;
+      transition: all var(--transition);
+      padding: 6px;
+      border-radius: 50%;
+      line-height: 1;
+    }
+    .like-btn:hover, .like-btn.liked { color: #c0392b; transform: scale(1.2); }
+    .like-btn.liked { color: #c0392b; }
+
+    /* ── Reflection Section ── */
+    .reflection-section {
+      margin-top: 24px;
+    }
+    .reflection-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 6px;
+    }
+    .reflection-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .reflection-header svg { color: var(--teal); width: 16px; height: 16px; }
+    .reflection-prompt {
+      font-size: 0.88rem;
+      color: var(--teal-soft);
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--ink);
+      resize: vertical;
+      min-height: 120px;
+      outline: none;
+      transition: border-color var(--transition);
+      line-height: 1.6;
+    }
+    textarea::placeholder { color: var(--muted); }
+    textarea:focus { border-color: var(--teal-soft); }
+    .reflection-footer {
+      display: flex; justify-content: flex-end; margin-top: 12px;
+    }
+
+    /* ── Silent Moment Modal ── */
+    .modal-backdrop {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(13,43,43,0.55);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 48px 40px;
+      max-width: 420px; width: 90%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      animation: modalIn 0.3s ease;
+    }
+    @keyframes modalIn {
+      from { opacity:0; transform: scale(0.9) translateY(20px); }
+      to   { opacity:1; transform: scale(1) translateY(0); }
+    }
+    .modal h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem; font-weight: 600;
+      color: var(--ink); margin-bottom: 10px;
+    }
+    .modal p { font-size: 0.88rem; color: var(--muted); margin-bottom: 32px; line-height: 1.6; }
+    .timer-ring {
+      width: 120px; height: 120px;
+      margin: 0 auto 24px;
+      position: relative;
+    }
+    .timer-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .timer-ring circle {
+      fill: none; stroke-width: 6;
+    }
+    .timer-track { stroke: var(--border); }
+    .timer-progress {
+      stroke: var(--teal);
+      stroke-linecap: round;
+      stroke-dasharray: 339.3;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear;
+    }
+    .timer-label {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: var(--ink);
+    }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; }
+
+    /* ── Gratitude ── */
+    .gratitude-input-card { margin-bottom: 28px; }
+    .gratitude-input-card h3 {
+      font-weight: 600; font-size: 0.95rem; margin-bottom: 12px; color: var(--ink);
+    }
+    .input-hint {
+      font-size: 0.78rem; color: var(--muted); margin-top: 8px;
+    }
+    .entries-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin: 28px 0 14px;
+    }
+    .entries-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem; font-weight: 600; color: var(--ink);
+    }
+    .btn-danger { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 0.82rem; display:flex;align-items:center;gap:4px; }
+    .btn-danger:hover { color: #c0392b; }
+    .gratitude-entry {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: flex; gap: 12px; align-items: flex-start;
+      animation: fadeIn 0.3s ease;
+    }
+    .gratitude-heart { font-size: 1.1rem; flex-shrink: 0; margin-top: 2px; }
+    .gratitude-text { font-size: 0.9rem; color: var(--ink); line-height: 1.5; flex: 1; }
+    .gratitude-date { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .entry-delete { background: none; border: none; cursor: pointer; color: var(--border); font-size: 1rem; padding: 4px; transition: color var(--transition); }
+    .entry-delete:hover { color: #c0392b; }
+    .empty-state { text-align: center; padding: 40px 0; color: var(--muted); font-size: 0.88rem; }
+
+    /* ── Notes ── */
+    .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    @media (max-width: 600px) { .notes-grid { grid-template-columns: 1fr; } }
+    .notes-card {
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+    .notes-card.green-bg { background: var(--green-bg); }
+    .notes-card.warm-bg { background: var(--warm); }
+    .notes-card-header {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .notes-card-header h3 { font-size: 0.95rem; font-weight: 600; color: var(--ink); }
+    .notes-icon {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .notes-icon.green { background: var(--green-btn); }
+    .notes-icon.muted { background: var(--muted); }
+    .inline-input-row {
+      display: flex; gap: 8px;
+    }
+    .inline-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--ink); outline: none;
+    }
+    .inline-input::placeholder { color: var(--muted); }
+    .inline-input:focus { border-color: var(--teal-soft); }
+    .add-icon-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 300;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .add-icon-btn.green { background: var(--green-btn); color: #fff; }
+    .add-icon-btn.muted-btn { background: var(--muted); color: #fff; }
+    .add-icon-btn:hover { transform: scale(1.1); opacity: 0.9; }
+    .list-items { margin-top: 12px; }
+    .list-item {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 0;
+      font-size: 0.85rem; color: var(--ink);
+      animation: fadeIn 0.2s ease;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .list-item:last-child { border-bottom: none; }
+    .list-bullet { font-size: 0.7rem; color: var(--muted); flex-shrink: 0; }
+    .list-item-text { flex: 1; }
+    .list-item-del { background: none; border: none; cursor: pointer; color: var(--border); font-size: 0.85rem; }
+    .list-item-del:hover { color: #c0392b; }
+
+    /* ── Poetic Notes Cards ── */
+    .poetic-card {
+      border-radius: var(--radius);
+      padding: 24px 22px 20px;
+      border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .light-card {
+      background: linear-gradient(145deg, #eef6f2 0%, #e4f0eb 100%);
+      border-color: #c8ddd4;
+    }
+    .shadow-card {
+      background: linear-gradient(145deg, #f0ede6 0%, #e8e2d6 100%);
+      border-color: #d6cfc3;
+    }
+    .poetic-card-top {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .poetic-glyph {
+      font-size: 1.4rem;
+      color: var(--green-btn);
+      line-height: 1;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .shadow-glyph { color: var(--muted); }
+    .poetic-title {
+      font-family: var(--font-serif);
+      font-size: 1rem; font-weight: 600;
+      color: var(--ink); line-height: 1.2;
+    }
+    .poetic-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .poetic-input-row {
+      display: flex; gap: 8px; align-items: center;
+    }
+    .poetic-input {
+      flex: 1;
+      background: rgba(255,255,255,0.7);
+      border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-family: var(--font-serif);
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--ink);
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .poetic-input::placeholder { color: var(--muted); }
+    .poetic-input:focus { border-color: var(--teal-soft); background: rgba(255,255,255,0.95); }
+    .poetic-add-btn {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: none; cursor: pointer;
+      font-size: 1.2rem; font-weight: 300;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+      flex-shrink: 0; color: #fff;
+    }
+    .light-add  { background: var(--green-btn); }
+    .shadow-add { background: var(--muted); }
+    .poetic-add-btn:hover { transform: scale(1.12); opacity: 0.88; }
+    .poetic-list { display: flex; flex-direction: column; gap: 6px; min-height: 48px; }
+    .poetic-empty {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-style: italic;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7;
+      padding: 10px 0;
+    }
+    .poetic-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 7px 10px;
+      background: rgba(255,255,255,0.6);
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.06);
+      animation: fadeIn 0.25s ease;
+    }
+    .poetic-item-dot {
+      font-size: 0.55rem; color: var(--muted);
+      margin-top: 6px; flex-shrink: 0;
+    }
+    .poetic-item-text {
+      flex: 1;
+      font-family: var(--font-serif);
+      font-size: 0.83rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .poetic-item-del {
+      background: none; border: none; cursor: pointer;
+      color: transparent; font-size: 0.75rem;
+      transition: color var(--transition);
+      flex-shrink: 0; padding: 2px;
+    }
+    .poetic-item:hover .poetic-item-del { color: var(--muted); }
+    .poetic-item-del:hover { color: #c0392b !important; }
+
+    /* ── Library ── */
+    .library-item {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 18px 22px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+    .library-quote {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--ink);
+      line-height: 1.6;
+      margin-bottom: 6px;
+    }
+    .library-author {
+      font-size: 0.82rem;
+      color: var(--teal);
+      font-style: italic;
+      margin-bottom: 8px;
+    }
+    .library-author::before {
+      content: '\2767\00A0';
+      font-style: normal;
+      opacity: 0.5;
+    }
+    .library-item-actions {
+      position: absolute; top: 14px; right: 14px;
+      display: flex; gap: 6px;
+    }
+    .library-item-del {
+      background: none; border: none; cursor: pointer;
+      color: var(--border); font-size: 0.9rem; padding: 4px;
+    }
+    .library-item-del:hover { color: #c0392b; }
+    .favorites-section h3, .all-section h3 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem; font-weight: 600;
+      color: var(--teal); margin-bottom: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    /* ── Add Item Modal ── */
+    .modal-form { text-align: left; }
+    .modal-form h3 { text-align: center; margin-bottom: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block; font-size: 0.82rem; font-weight: 500;
+      color: var(--muted); margin-bottom: 6px;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-family: var(--font-body);
+      font-size: 0.9rem; color: var(--ink); outline: none;
+    }
+    .form-input:focus { border-color: var(--teal-soft); }
+    .modal-form-actions { display: flex; gap: 10px; margin-top: 20px; }
+    .modal-form-actions .btn { flex: 1; justify-content: center; }
+
+    /* ── Inspiration Sources ── */
+    .inspiration-card { background: var(--warm); border: 1px solid #ddd6c8; }
+    .inspiration-item {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: flex; gap: 12px; align-items: flex-start;
+      animation: fadeIn 0.3s ease;
+    }
+    .inspiration-icon { font-size: 1.2rem; flex-shrink: 0; }
+    .inspiration-title { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+    .inspiration-type { font-size: 0.75rem; color: var(--teal); margin-top: 2px; }
+    .inspiration-del { margin-left: auto; background: none; border: none; cursor: pointer; color: var(--border); }
+    .inspiration-del:hover { color: #c0392b; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      z-index: 2000;
+      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    @media (max-width: 540px) {
+      .app-wrapper { padding: 20px 14px 60px; }
+      .quote-card { padding: 44px 20px 28px; }
+      .tab-btn span { display: none; }
+      .tab-btn { padding: 10px 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#3d8b8b" stroke-width="2" stroke-linecap="round">
+        <circle cx="12" cy="12" r="9"/>
+        <circle cx="12" cy="12" r="3" fill="#3d8b8b" stroke="none"/>
+      </svg>
+    </div>
+    <div class="logo-text">
+      <h1>Sada</h1>
+      <p>Reflect &amp; Remember</p>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" role="tab" onclick="switchTab('reflect', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      <span>Reflect</span>
+    </button>
+    <button class="tab-btn" role="tab" onclick="switchTab('gratitude', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Gratitude</span>
+    </button>
+    <button class="tab-btn" role="tab" onclick="switchTab('notes', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      <span>Notes</span>
+    </button>
+    <button class="tab-btn" role="tab" onclick="switchTab('library', this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span>Library</span>
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════ REFLECT TAB ══════════════════════════════ -->
+  <div class="tab-panel active" id="tab-reflect">
+    <div class="section-header">
+      <div>
+        <h2>Daily Reflection</h2>
+        <p>A moment of wisdom for your day</p>
+      </div>
+      <button class="btn btn-outline" onclick="openSilentMoment()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="15" height="15"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Silent Moment
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <label>Filter:</label>
+      <div class="select-wrap">
+        <select id="reflect-filter" onchange="filterReflectQuote()">
+          <option value="">All Categories</option>
+          <option value="Philosophical">Philosophical</option>
+          <option value="Historical">Historical</option>
+          <option value="Spiritual">Spiritual</option>
+          <option value="Quranic Verses">Quranic Verses</option>
+          <option value="Poetry">Poetry</option>
+          <option value="Scientific">Scientific</option>
+          <option value="Motivational">Motivational</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="quote-card" id="quote-card">
+      <div class="quote-mark">"</div>
+      <p class="quote-text" id="q-text">Be the change you wish to see in the world.</p>
+      <p class="quote-author" id="q-author">Mahatma Gandhi</p>
+      <div id="q-tags"><span class="tag-pill">Historical</span></div>
+      <div class="quote-actions">
+        <button class="like-btn" id="like-btn" onclick="toggleLike()" title="Save to Library">
+          ♡
+        </button>
+        <button class="btn btn-outline" onclick="newReflection()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+          New Reflection
+        </button>
+      </div>
+    </div>
+
+    <!-- Your Reflection -->
+    <div class="card reflection-section">
+      <div class="reflection-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#3d8b8b" stroke-width="2" stroke-linecap="round" width="16" height="16"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        <h3>Your Reflection</h3>
+      </div>
+      <p class="reflection-prompt">Take a moment to reflect on today's quote. What does it mean to you? How does it resonate with your life?</p>
+      <textarea id="reflect-textarea" placeholder="Write your thoughts here..." rows="5"></textarea>
+      <div class="reflection-footer">
+        <button class="btn btn-teal" onclick="saveReflection()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          Save Reflection
+        </button>
+      </div>
+    </div>
+
+    <!-- Inspiration Sources -->
+    <div style="margin-top:20px;">
+      <div class="card inspiration-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <svg viewBox="0 0 24 24" fill="var(--ink)" width="18" height="18"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <h3 style="font-family:var(--font-serif);font-size:1.05rem;font-weight:600;">Inspiration Sources</h3>
+          </div>
+          <button class="btn btn-outline" onclick="openInspirationModal()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="13" height="13"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add
+          </button>
+        </div>
+        <p style="font-size:0.85rem; color:var(--muted); margin-bottom:16px;">Keep track of movies, books, articles, and other content that inspired or moved you today</p>
+        <div id="inspiration-list">
+          <div class="empty-state" id="inspiration-empty">Start recording content that resonates with your values</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ GRATITUDE TAB ══════════════════════════════ -->
+  <div class="tab-panel" id="tab-gratitude">
+    <div class="section-header">
+      <div>
+        <h2>Gratitude Journal</h2>
+        <p>Cultivate appreciation for the blessings in your life</p>
+      </div>
+    </div>
+
+    <div class="card gratitude-input-card">
+      <h3>What are you grateful for today?</h3>
+      <textarea id="gratitude-input" placeholder="I'm grateful for..." rows="4"></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+        <span class="input-hint">Press Ctrl+Enter to save</span>
+        <button class="btn btn-teal" onclick="addGratitudeEntry()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Entry
+        </button>
+      </div>
+    </div>
+
+    <div class="entries-header">
+      <h3>Past Entries</h3>
+      <button class="btn-danger" onclick="clearGratitude()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="13" height="13"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+        Clear All
+      </button>
+    </div>
+    <div id="gratitude-list"></div>
+  </div>
+
+  <!-- ══════════════════════════════ NOTES TAB ══════════════════════════════ -->
+  <div class="tab-panel" id="tab-notes">
+    <div class="section-header">
+      <div>
+        <h2>Today's Notes</h2>
+        <p id="today-date-label"></p>
+      </div>
+    </div>
+
+    <!-- Daily Reflection Card -->
+    <div class="card" style="background: var(--green-bg); margin-bottom:20px;">
+      <div class="notes-card-header">
+        <div class="notes-icon green" style="color:#fff;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" width="14" height="14"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        </div>
+        <h3>Daily Reflection</h3>
+      </div>
+      <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">Reflect on your day, your goals, and what matters to you</p>
+      <textarea id="daily-notes" placeholder="How did today go? What am I working toward? What resonates with me today?" rows="4" style="background:#fff;"></textarea>
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button class="btn btn-teal" onclick="saveDailyNotes()">Save Reflection</button>
+      </div>
+    </div>
+
+    <!-- What I Liked / What Upset Me — Poetic Edition -->
+    <div class="notes-grid">
+      <!-- Light side -->
+      <div class="poetic-card light-card">
+        <div class="poetic-card-top">
+          <span class="poetic-glyph">✦</span>
+          <div>
+            <h3 class="poetic-title">Moments of Light</h3>
+            <p class="poetic-sub">What made your heart feel full today?</p>
+          </div>
+        </div>
+        <div class="poetic-input-row">
+          <input type="text" class="poetic-input" id="liked-input" placeholder="A small joy, a quiet beauty…" onkeydown="if(event.key==='Enter') addLiked()" />
+          <button class="poetic-add-btn light-add" onclick="addLiked()" title="Add">+</button>
+        </div>
+        <div class="poetic-list" id="liked-list">
+          <p class="poetic-empty">Every light begins with one spark,<br>name yours here.</p>
+        </div>
+      </div>
+
+      <!-- Shadow side -->
+      <div class="poetic-card shadow-card">
+        <div class="poetic-card-top">
+          <span class="poetic-glyph shadow-glyph">◈</span>
+          <div>
+            <h3 class="poetic-title">What Weighed on Me</h3>
+            <p class="poetic-sub">Name it, and let it pass through.</p>
+          </div>
+        </div>
+        <div class="poetic-input-row">
+          <input type="text" class="poetic-input shadow-input" id="upset-input" placeholder="A weight, a sting, a friction…" onkeydown="if(event.key==='Enter') addUpset()" />
+          <button class="poetic-add-btn shadow-add" onclick="addUpset()" title="Add">+</button>
+        </div>
+        <div class="poetic-list" id="upset-list">
+          <p class="poetic-empty">The river carries what you release,<br>write it down, let it go.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════ LIBRARY TAB ══════════════════════════════ -->
+  <div class="tab-panel" id="tab-library">
+    <div class="section-header">
+      <div>
+        <h2>Values Library</h2>
+        <p>Your personal collection of wisdom</p>
+      </div>
+      <button class="btn btn-teal" onclick="openLibraryModal()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Item
+      </button>
+    </div>
+
+    <div class="filter-row">
+      <div class="select-wrap">
+        <select id="library-filter" onchange="renderLibrary()">
+          <option value="">All Categories</option>
+          <option value="Philosophical">Philosophical</option>
+          <option value="Historical">Historical</option>
+          <option value="Spiritual">Spiritual</option>
+          <option value="Quranic Verses">Quranic Verses</option>
+          <option value="Poetry">Poetry</option>
+          <option value="Scientific">Scientific</option>
+          <option value="Motivational">Motivational</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="library-content"></div>
+  </div>
+
+</div><!-- /app-wrapper -->
+
+<!-- ══════════════════════════════ SILENT MOMENT MODAL ══════════════════════════════ -->
+<div class="modal-backdrop" id="silent-modal">
+  <div class="modal">
+    <h3>Silent Moment</h3>
+    <p>Take a breath. Be present. Let your mind settle in stillness.</p>
+    <div class="timer-ring">
+      <svg viewBox="0 0 120 120">
+        <circle class="timer-track" cx="60" cy="60" r="54"/>
+        <circle class="timer-progress" id="timer-circle" cx="60" cy="60" r="54"/>
+      </svg>
+      <div class="timer-label" id="timer-label">1:00</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeSilentMoment()">Close</button>
+      <button class="btn btn-teal" id="timer-btn" onclick="toggleTimer()">Start</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ ADD TO LIBRARY MODAL ══════════════════════════════ -->
+<div class="modal-backdrop" id="library-modal">
+  <div class="modal modal-form">
+    <h3>Add to Library</h3>
+    <div class="form-group">
+      <label>Quote / Text</label>
+      <textarea class="form-input" id="lib-quote" rows="3" placeholder="Enter quote or wisdom..."></textarea>
+    </div>
+    <div class="form-group">
+      <label>Author / Source</label>
+      <input type="text" class="form-input" id="lib-author" placeholder="Who said this?" />
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select class="form-input" id="lib-category">
+        <option value="Philosophical">Philosophical</option>
+        <option value="Historical">Historical</option>
+        <option value="Spiritual">Spiritual</option>
+        <option value="Quranic Verses">Quranic Verses</option>
+        <option value="Poetry">Poetry</option>
+        <option value="Scientific">Scientific</option>
+        <option value="Motivational">Motivational</option>
+      </select>
+    </div>
+    <div class="modal-form-actions">
+      <button class="btn btn-outline" onclick="closeLibraryModal()">Cancel</button>
+      <button class="btn btn-teal" onclick="saveLibraryItem()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════ ADD INSPIRATION MODAL ══════════════════════════════ -->
+<div class="modal-backdrop" id="inspiration-modal">
+  <div class="modal modal-form">
+    <h3>Add Inspiration</h3>
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" class="form-input" id="insp-title" placeholder="Name of the book, movie, article..." />
+    </div>
+    <div class="form-group">
+      <label>Type</label>
+      <select class="form-input" id="insp-type">
+        <option>📚 Book</option>
+        <option>🎬 Movie</option>
+        <option>🎵 Music</option>
+        <option>📰 Article</option>
+        <option>🎙️ Podcast</option>
+        <option>🎥 Video</option>
+        <option>✨ Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Why it moved you</label>
+      <textarea class="form-input" id="insp-note" rows="2" placeholder="What resonated..."></textarea>
+    </div>
+    <div class="modal-form-actions">
+      <button class="btn btn-outline" onclick="closeInspirationModal()">Cancel</button>
+      <button class="btn btn-teal" onclick="saveInspiration()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════════════════════
+const STATE_KEY = 'sada_v1';
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(STATE_KEY)) || {}; } catch { return {}; }
+}
+function saveState(s) {
+  localStorage.setItem(STATE_KEY, JSON.stringify(s));
+}
+
+let state = loadState();
+if (!state.gratitude)    state.gratitude = [];
+if (!state.library)      state.library = [];
+if (!state.liked)        state.liked = [];
+if (!state.upset)        state.upset = [];
+if (!state.inspiration)  state.inspiration = [];
+if (!state.dailyNotes)   state.dailyNotes = {};
+if (!state.reflections)  state.reflections = {};
+
+// ══════════════════════════════════════════════════════
+//  QUOTES DB
+// ══════════════════════════════════════════════════════
+const QUOTES = [
+  { text: "Be the change you wish to see in the world.", author: "Mahatma Gandhi", tags: ["Historical"] },
+  { text: "The unexamined life is not worth living.", author: "Socrates", tags: ["Philosophical"] },
+  { text: "Verily, with hardship comes ease.", author: "Quran 94:6", tags: ["Quranic Verses"] },
+  { text: "Yüksel ki yerin bu yer değildir; Dünyaya gelmek hüner değildir.", author: "Namik Kemal", tags: ["Poetry"] },
+  { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", author: "Ralph Waldo Emerson", tags: ["Philosophical"] },
+  { text: "Two things are infinite: the universe and human stupidity; and I'm not sure about the universe.", author: "Albert Einstein", tags: ["Scientific"] },
+  { text: "In the middle of every difficulty lies opportunity.", author: "Albert Einstein", tags: ["Motivational"] },
+  { text: "And He found you lost and guided you.", author: "Quran 93:7", tags: ["Quranic Verses"] },
+  { text: "The soul that sees beauty may sometimes walk alone.", author: "Johann von Goethe", tags: ["Poetry"] },
+  { text: "It always seems impossible until it is done.", author: "Nelson Mandela", tags: ["Historical", "Motivational"] },
+  { text: "Do not go where the path may lead, go instead where there is no path and leave a trail.", author: "Ralph Waldo Emerson", tags: ["Philosophical"] },
+  { text: "Patience is not passive; on the contrary, it is concentrated strength.", author: "Bruce Lee", tags: ["Motivational"] },
+  { text: "The present moment always will have been.", author: "Eckhart Tolle", tags: ["Spiritual"] },
+  { text: "We are not human beings having a spiritual experience. We are spiritual beings having a human experience.", author: "Pierre Teilhard de Chardin", tags: ["Spiritual"] },
+  { text: "Be yourself; everyone else is already taken.", author: "Oscar Wilde", tags: ["Philosophical"] },
+  { text: "I have not failed. I've just found 10,000 ways that won't work.", author: "Thomas Edison", tags: ["Motivational", "Historical"] },
+];
+
+let currentQuoteIndex = 0;
+let currentFilteredQuotes = [...QUOTES];
+let likedCurrentQuote = false;
+
+function getDateKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getDisplayDate() {
+  return new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+}
+
+// ══════════════════════════════════════════════════════
+//  TABS
+// ══════════════════════════════════════════════════════
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+
+  if (name === 'reflect') renderInspiration();
+  if (name === 'library') renderLibrary();
+  if (name === 'notes') {
+    document.getElementById('today-date-label').textContent = getDisplayDate();
+    loadDailyNotes();
+    renderLiked();
+    renderUpset();
+  }
+  if (name === 'gratitude') renderGratitude();
+}
+
+// ══════════════════════════════════════════════════════
+//  REFLECT
+// ══════════════════════════════════════════════════════
+function filterReflectQuote() {
+  const cat = document.getElementById('reflect-filter').value;
+  currentFilteredQuotes = cat ? QUOTES.filter(q => q.tags.includes(cat)) : [...QUOTES];
+  if (currentFilteredQuotes.length === 0) currentFilteredQuotes = [...QUOTES];
+  currentQuoteIndex = 0;
+  showQuote(currentFilteredQuotes[0]);
+}
+
+function showQuote(q) {
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('q-author').textContent = q.author;
+  document.getElementById('q-tags').innerHTML = q.tags.map(t => `<span class="tag-pill">${t}</span>`).join('');
+  likedCurrentQuote = false;
+  document.getElementById('like-btn').textContent = '♡';
+  document.getElementById('like-btn').classList.remove('liked');
+
+  // restore saved reflection for this quote
+  const key = q.text.slice(0, 30);
+  document.getElementById('reflect-textarea').value = state.reflections[key] || '';
+}
+
+function newReflection() {
+  currentQuoteIndex = (currentQuoteIndex + 1) % currentFilteredQuotes.length;
+  showQuote(currentFilteredQuotes[currentQuoteIndex]);
+}
+
+function toggleLike() {
+  const q = currentFilteredQuotes[currentQuoteIndex];
+  likedCurrentQuote = !likedCurrentQuote;
+  const btn = document.getElementById('like-btn');
+  btn.textContent = likedCurrentQuote ? '♥' : '♡';
+  btn.classList.toggle('liked', likedCurrentQuote);
+
+  if (likedCurrentQuote) {
+    const exists = state.library.some(item => item.text === q.text);
+    if (!exists) {
+      state.library.unshift({ text: q.text, author: q.author, tags: q.tags, favorite: true, id: Date.now() });
+      saveState(state);
+      showToast('Saved to Library ✓');
+    } else {
+      showToast('Already in Library');
+    }
+  }
+}
+
+function saveReflection() {
+  const q = currentFilteredQuotes[currentQuoteIndex];
+  const key = q.text.slice(0, 30);
+  const text = document.getElementById('reflect-textarea').value.trim();
+  if (!text) { showToast('Write something first'); return; }
+  state.reflections[key] = text;
+  saveState(state);
+  showToast('Reflection saved ✓');
+}
+
+// ══════════════════════════════════════════════════════
+//  SILENT MOMENT
+// ══════════════════════════════════════════════════════
+let timerInterval = null;
+let timerRunning = false;
+let timerSeconds = 60;
+
+function openSilentMoment() {
+  document.getElementById('silent-modal').classList.add('open');
+  resetTimer();
+}
+function closeSilentMoment() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  document.getElementById('silent-modal').classList.remove('open');
+  resetTimer();
+}
+function resetTimer() {
+  timerSeconds = 60;
+  updateTimerDisplay();
+  document.getElementById('timer-btn').textContent = 'Start';
+  timerRunning = false;
+  clearInterval(timerInterval);
+}
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timer-btn').textContent = 'Resume';
+  } else {
+    timerRunning = true;
+    document.getElementById('timer-btn').textContent = 'Pause';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timer-btn').textContent = 'Done ✓';
+        document.getElementById('timer-label').textContent = '✓';
+      }
+    }, 1000);
+  }
+}
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  document.getElementById('timer-label').textContent = m + ':' + String(s).padStart(2, '0');
+  const circumference = 2 * Math.PI * 54;
+  const progress = (timerSeconds / 60) * circumference;
+  document.getElementById('timer-circle').style.strokeDashoffset = circumference - progress;
+}
+
+// ══════════════════════════════════════════════════════
+//  GRATITUDE
+// ══════════════════════════════════════════════════════
+function addGratitudeEntry() {
+  const input = document.getElementById('gratitude-input');
+  const text = input.value.trim();
+  if (!text) { showToast('Write something first'); return; }
+
+  const date = new Date().toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+  state.gratitude.unshift({ text, date, id: Date.now() });
+  saveState(state);
+  input.value = '';
+  renderGratitude();
+  showToast('Entry saved ✓');
+}
+
+function deleteGratitudeEntry(id) {
+  state.gratitude = state.gratitude.filter(e => e.id !== id);
+  saveState(state);
+  renderGratitude();
+}
+
+function clearGratitude() {
+  if (!confirm('Clear all gratitude entries?')) return;
+  state.gratitude = [];
+  saveState(state);
+  renderGratitude();
+}
+
+function renderGratitude() {
+  const list = document.getElementById('gratitude-list');
+  if (state.gratitude.length === 0) {
+    list.innerHTML = '<div class="empty-state">Begin your gratitude practice — write your first entry above</div>';
+    return;
+  }
+  list.innerHTML = state.gratitude.map(e => `
+    <div class="gratitude-entry">
+      <span class="gratitude-heart">🧡</span>
+      <div style="flex:1;">
+        <div class="gratitude-text">${escHtml(e.text)}</div>
+        <div class="gratitude-date">${e.date}</div>
+      </div>
+      <button class="entry-delete" onclick="deleteGratitudeEntry(${e.id})" title="Delete">✕</button>
+    </div>
+  `).join('');
+}
+
+// Ctrl+Enter
+document.getElementById('gratitude-input').addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key === 'Enter') addGratitudeEntry();
+});
+
+// ══════════════════════════════════════════════════════
+//  NOTES
+// ══════════════════════════════════════════════════════
+function loadDailyNotes() {
+  const key = getDateKey();
+  document.getElementById('daily-notes').value = state.dailyNotes[key] || '';
+}
+
+function saveDailyNotes() {
+  const key = getDateKey();
+  state.dailyNotes[key] = document.getElementById('daily-notes').value;
+  saveState(state);
+  showToast('Notes saved ✓');
+}
+
+function addLiked() {
+  const input = document.getElementById('liked-input');
+  const text = input.value.trim();
+  if (!text) return;
+  state.liked.unshift({ text, id: Date.now() });
+  saveState(state);
+  input.value = '';
+  renderLiked();
+}
+
+function addUpset() {
+  const input = document.getElementById('upset-input');
+  const text = input.value.trim();
+  if (!text) return;
+  state.upset.unshift({ text, id: Date.now() });
+  saveState(state);
+  input.value = '';
+  renderUpset();
+}
+
+function deleteLiked(id) {
+  state.liked = state.liked.filter(e => e.id !== id);
+  saveState(state);
+  renderLiked();
+}
+
+function deleteUpset(id) {
+  state.upset = state.upset.filter(e => e.id !== id);
+  saveState(state);
+  renderUpset();
+}
+
+function renderLiked() {
+  const list = document.getElementById('liked-list');
+  if (state.liked.length === 0) {
+    list.innerHTML = '<p class="poetic-empty">Every light begins with one spark,<br>name yours here.</p>';
+    return;
+  }
+  list.innerHTML = state.liked.map(e => `
+    <div class="poetic-item">
+      <span class="poetic-item-dot">◆</span>
+      <span class="poetic-item-text">${escHtml(e.text)}</span>
+      <button class="poetic-item-del" onclick="deleteLiked(${e.id})" title="Remove">✕</button>
+    </div>
+  `).join('');
+}
+
+function renderUpset() {
+  const list = document.getElementById('upset-list');
+  if (state.upset.length === 0) {
+    list.innerHTML = '<p class="poetic-empty">The river carries what you release,<br>write it down, let it go.</p>';
+    return;
+  }
+  list.innerHTML = state.upset.map(e => `
+    <div class="poetic-item">
+      <span class="poetic-item-dot" style="color:#a09080;">◇</span>
+      <span class="poetic-item-text">${escHtml(e.text)}</span>
+      <button class="poetic-item-del" onclick="deleteUpset(${e.id})" title="Remove">✕</button>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════════════════
+//  INSPIRATION
+// ══════════════════════════════════════════════════════
+function openInspirationModal() {
+  document.getElementById('inspiration-modal').classList.add('open');
+}
+function closeInspirationModal() {
+  document.getElementById('inspiration-modal').classList.remove('open');
+}
+function saveInspiration() {
+  const title = document.getElementById('insp-title').value.trim();
+  const type = document.getElementById('insp-type').value;
+  const note = document.getElementById('insp-note').value.trim();
+  if (!title) { showToast('Enter a title'); return; }
+  state.inspiration.unshift({ title, type, note, id: Date.now() });
+  saveState(state);
+  renderInspiration();
+  document.getElementById('insp-title').value = '';
+  document.getElementById('insp-note').value = '';
+  closeInspirationModal();
+  showToast('Added ✓');
+}
+function deleteInspiration(id) {
+  state.inspiration = state.inspiration.filter(e => e.id !== id);
+  saveState(state);
+  renderInspiration();
+}
+function renderInspiration() {
+  const list = document.getElementById('inspiration-list');
+  if (state.inspiration.length === 0) {
+    list.innerHTML = '<div class="empty-state" id="inspiration-empty">Start recording content that resonates with your values</div>';
+    return;
+  }
+  list.innerHTML = state.inspiration.map(e => `
+    <div class="inspiration-item">
+      <span class="inspiration-icon">${e.type.split(' ')[0]}</span>
+      <div style="flex:1;">
+        <div class="inspiration-title">${escHtml(e.title)}</div>
+        <div class="inspiration-type">${e.type.split(' ').slice(1).join(' ')}</div>
+        ${e.note ? `<div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">${escHtml(e.note)}</div>` : ''}
+      </div>
+      <button class="inspiration-del" onclick="deleteInspiration(${e.id})">✕</button>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════════════════
+//  LIBRARY
+// ══════════════════════════════════════════════════════
+function openLibraryModal() {
+  document.getElementById('lib-quote').value = '';
+  document.getElementById('lib-author').value = '';
+  document.getElementById('library-modal').classList.add('open');
+}
+function closeLibraryModal() {
+  document.getElementById('library-modal').classList.remove('open');
+}
+function saveLibraryItem() {
+  const text = document.getElementById('lib-quote').value.trim();
+  const author = document.getElementById('lib-author').value.trim();
+  const cat = document.getElementById('lib-category').value;
+  if (!text) { showToast('Enter a quote'); return; }
+  state.library.unshift({ text, author, tags: [cat], favorite: true, id: Date.now() });
+  saveState(state);
+  renderLibrary();
+  closeLibraryModal();
+  showToast('Added to Library ✓');
+}
+function deleteLibraryItem(id) {
+  state.library = state.library.filter(e => e.id !== id);
+  saveState(state);
+  renderLibrary();
+}
+function renderLibrary() {
+  const filter = document.getElementById('library-filter').value;
+  let items = filter ? state.library.filter(i => i.tags && i.tags.includes(filter)) : state.library;
+
+  const fav = items.filter(i => i.favorite);
+  const rest = items.filter(i => !i.favorite);
+
+  const makeItem = i => `
+    <div class="library-item">
+      <div class="library-item-actions">
+        <button class="library-item-del" onclick="deleteLibraryItem(${i.id})" title="Remove">✕</button>
+      </div>
+      <div class="library-quote">${escHtml(i.text)}</div>
+      ${i.author ? `<div class="library-author">${escHtml(i.author)}</div>` : ''}
+      ${(i.tags||[]).map(t => `<span class="tag-pill">${t}</span>`).join('')}
+    </div>
+  `;
+
+  let html = '';
+  if (fav.length) {
+    html += `<div class="favorites-section"><h3>🖤 Favorites</h3>${fav.map(makeItem).join('')}</div>`;
+  }
+  if (rest.length) {
+    html += `<div class="all-section" style="margin-top:20px;"><h3>All Items</h3>${rest.map(makeItem).join('')}</div>`;
+  }
+  if (!items.length) {
+    html = '<div class="empty-state" style="padding:48px 0;">Your library is empty. Save quotes from Reflect or add your own.</div>';
+  }
+
+  document.getElementById('library-content').innerHTML = html;
+}
+
+// ══════════════════════════════════════════════════════
+//  TOAST
+// ══════════════════════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ══════════════════════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════════════════════
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Close modals on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(b => {
+  b.addEventListener('click', e => { if (e.target === b) b.classList.remove('open'); });
+});
+
+// ══════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════
+(function init() {
+  showQuote(QUOTES[0]);
+  updateTimerDisplay();
+  renderGratitude();
+  renderInspiration();
+
+  // Seed library with default items from screenshots if empty
+  if (state.library.length === 0) {
+    state.library = [
+      { text: "Yüksel ki yerin bu yer değildir; Dünyaya gelmek hüner değildir.", author: "Namik Kemal", tags: ["Poetry"], favorite: true, id: 1 },
+      { text: "The unexamined life is not worth living.", author: "Socrates", tags: ["Philosophical"], favorite: true, id: 2 },
+      { text: "Verily, with hardship comes ease.", author: "Quran 94:6", tags: ["Quranic Verses"], favorite: true, id: 3 },
+      { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us.", author: "Ralph Waldo Emerson", tags: ["Philosophical"], favorite: true, id: 4 },
+    ];
+    saveState(state);
+  }
+})();
+</script>
+</body>
+</html>
